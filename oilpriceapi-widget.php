@@ -3,9 +3,8 @@
  * Plugin Name: OilPriceAPI Fuel Widgets
  * Plugin URI: https://www.oilpriceapi.com/widgets
  * Description: Embed source-dated weekly U.S. diesel and gasoline prices and a fuel surcharge calculator.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.0
- * Tested up to: 7.0
  * Requires PHP: 7.4
  * Author: OilPriceAPI
  * Author URI: https://www.oilpriceapi.com
@@ -18,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'OILPRICEAPI_WIDGET_VERSION', '1.1.1' );
+define( 'OILPRICEAPI_WIDGET_VERSION', '1.1.2' );
 define( 'OILPRICEAPI_WIDGET_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OILPRICEAPI_WIDGET_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
