@@ -2,8 +2,8 @@
 Contributors: oilpriceapi
 Tags: diesel price, gasoline price, fuel surcharge, eia, widget
 Requires at least: 6.0
-Tested up to: 7.0
-Stable tag: 1.1.1
+Tested up to: 7.1
+Stable tag: 1.1.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -102,6 +102,11 @@ See the [API documentation](https://docs.oilpriceapi.com/) and the official [PHP
 
 == Changelog ==
 
+= 1.1.2 =
+
+* Fixed the Gutenberg block, which did not register in the block editor because its editor script dependencies were not declared
+* Tested with WordPress 7.1 and removed the duplicate "Tested up to" plugin header
+
 = 1.1.1 =
 
 * Matched the package folder and text domain to the approved WordPress.org directory slug `oilpriceapi-widgets`
@@ -126,6 +131,10 @@ See the [API documentation](https://docs.oilpriceapi.com/) and the official [PHP
 * Initial plugin release
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+
+Fixes the Gutenberg block in the block editor. Shortcodes are unchanged.
 
 = 1.1.1 =
 

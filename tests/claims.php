@@ -46,7 +46,33 @@ foreach ( $active_files as $relative ) {
     }
 }
 
-json_decode( $block, true, 512, JSON_THROW_ON_ERROR );
+$block_data = json_decode( $block, true, 512, JSON_THROW_ON_ERROR );
+
+if ( $plugin_version[1] !== $block_data['version'] ) {
+    throw new RuntimeException( 'Block version must match the plugin header.' );
+}
+
+if ( preg_match( '/^ \* Tested up to:/m', $plugin ) ) {
+    throw new RuntimeException( 'Tested up to must be declared only in readme.txt.' );
+}
+
+// Every wp.* package the editor script reads must be a declared dependency, or
+// WordPress loads the script before that global exists and the block never registers.
+if ( ! defined( 'ABSPATH' ) ) {
+    define( 'ABSPATH', $root . '/' );
+}
+if ( ! defined( 'OILPRICEAPI_WIDGET_VERSION' ) ) {
+    define( 'OILPRICEAPI_WIDGET_VERSION', $plugin_version[1] );
+}
+$asset_file = $root . '/blocks/oil-price-widget/index.asset.php';
+$asset      = is_file( $asset_file ) ? require $asset_file : array( 'dependencies' => array() );
+preg_match_all( '/\bwp\.([a-zA-Z0-9]+)/', file_get_contents( $root . '/blocks/oil-price-widget/index.js' ), $globals_used );
+foreach ( array_unique( $globals_used[1] ) as $package ) {
+    $handle = 'wp-' . strtolower( preg_replace( '/([A-Z])/', '-$1', $package ) );
+    if ( ! in_array( $handle, $asset['dependencies'], true ) ) {
+        throw new RuntimeException( 'Editor script dependency is not declared: ' . $handle );
+    }
+}
 
 $iterator = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS )
